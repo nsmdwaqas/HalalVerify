@@ -1,0 +1,91 @@
+You are an expert full-stack developer helping me build an MVP web app called **HalalVerify** — a pilot platform to verify Halal restaurants through local mosques.
+
+---
+
+### Goal:
+Build a free, minimal MVP web application where:
+- Mosques can verify nearby restaurants as “Halal Verified”.
+- Users can discover verified halal restaurants on a map.
+- Restaurants can request verification.
+- Mosque admins can approve or reject requests via a simple dashboard.
+- Each verified restaurant has a digital certificate + QR code.
+
+---
+
+### Stack Requirements:
+- **Frontend:** Next.js + TailwindCSS (use Vercel-ready config)
+- **Backend + DB:** Supabase (PostgreSQL + Auth + Storage)
+- **Map:** Leaflet + OpenStreetMap (no paid API)
+- **QR Codes:** `qrcode` npm package or any free JS lib
+- **Auth:** Supabase Auth (email/password or magic link)
+- **Deployment:** Must run locally first; deploy easily to Vercel later
+
+---
+
+### Core Features to Scaffold:
+
+#### 1. Public Pages
+- `/` (Landing page): brief intro + “Find Halal Restaurants Near Me” button.
+- `/restaurants` (Map + List view): shows verified restaurants using Leaflet.
+- `/restaurant/[id]`: detailed restaurant profile (name, address, mosque verifier, QR to certificate page).
+- `/certificate/[id]`: digital certificate with verification info.
+
+#### 2. Auth Pages
+- `/login`, `/signup`: basic email auth using Supabase Auth.
+- Role-based login (mosque_admin, restaurant_owner, user).
+
+#### 3. Mosque Admin Dashboard
+- `/dashboard`: shows list of verification requests + verified restaurants.
+- Each request includes form/checklist:
+  - Meat source verified? Y/N
+  - No alcohol used? Y/N
+  - Photos uploaded? Y/N
+  - Comments + Approve/Reject button
+- When approved → generate QR + certificate link.
+
+#### 4. Restaurant Owner Flow
+- `/request-verification`: form with name, address (map pin drop), contact info, upload images/docs, choose mosque (dropdown).
+
+---
+
+### Database Schema (Supabase)
+Create the following tables:
+- **mosques**: id, name, address, lat, lng, contact_email, contact_phone
+- **users**: id, name, email, role, mosque_id
+- **restaurants**: id, name, address, lat, lng, owner_user_id, status, verified_by_mosque_id, verified_at, certificate_qr_url
+- **verification_requests**: id, restaurant_id, mosque_id, status, checklist_data (json), docs (json), reviewed_by, reviewed_at
+
+---
+
+### QR + Certificate
+- When mosque admin approves → generate a QR (using `qrcode` npm) pointing to `/certificate/[id]`.
+- Certificate page shows:
+  - Restaurant name
+  - Mosque name
+  - Verification date
+  - Checklist summary
+  - Verification ID
+  - “Verified by [Mosque Name]” badge
+
+---
+
+### Additional Requirements:
+- Keep UI clean and mobile-friendly.
+- Use Tailwind for all styling.
+- Add clear mosque badge (e.g., green check + mosque name).
+- Include a simple `.env.example` with Supabase keys.
+
+---
+
+### Deliverables:
+1. Working Next.js project with all routes scaffolded.
+2. Supabase schema (SQL or via setup script).
+3. Simple placeholder data for testing (few restaurants + one mosque).
+4. Instructions on how to:
+   - Connect to Supabase project
+   - Run locally
+   - Deploy to Vercel (free tier)
+
+---
+
+Name the project folder **halalverify** and use clear folder structure:
